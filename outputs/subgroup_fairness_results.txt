@@ -1,0 +1,22 @@
+=== Subgroup Fairness Analysis (Contribution 4) ===
+
+Overall CIR: 1.7%  (1/60 patients)
+
+--- CIR by Sex ---
+           n_implausible  n_total       CIR  CIR_pct
+sex_label                                           
+Female                 1       19  0.052632     5.26
+Male                   0       41  0.000000     0.00
+
+Statistical test : Fisher's exact
+p-value          : 0.3167  (not significant at p<0.05)
+
+--- CIR by Age Group ---
+           n_implausible  n_total       CIR  CIR_pct
+age_group                                           
+<=50                   0       22  0.000000     0.00
+51-60                  1       26  0.038462     3.85
+>60                    0       12  0.000000     0.00
+
+Statistical test : Chi-square (df=2)
+p-value          : 0.5143  (not significant at p<0.05)

@@ -1,0 +1,34 @@
+=== Explainability Method Comparison (Contribution 6) ===
+
+Spearman Correlation Matrix (all methods vs each other):
+               SHAP  Permutation    LIME  Clinical
+SHAP         1.0000       0.8626  0.9176    0.9396
+Permutation  0.8626       1.0000  0.8462    0.8901
+LIME         0.9176       0.8462  1.0000    0.8901
+Clinical     0.9396       0.8901  0.8901    1.0000
+
+Correlation with Clinical Reference Ranking:
+  SHAP         : rho = 0.9396
+  Permutation  : rho = 0.8901
+  LIME         : rho = 0.8901
+
+Global CIR (Clinical Implausibility Rate) per method:
+  SHAP         : Plausible
+  Permutation  : Plausible
+  LIME         : Plausible
+
+Feature Ranking Table (Rank 1 = most important):
+        label  clinical_rank  shap_rank  perm_rank  lime_rank
+          Age              7        8.0        8.0        6.0
+          Sex             11       10.0        6.0        9.0
+   Chest Pain              1        2.0        3.0        2.0
+   Resting BP              9       11.0       10.0       12.0
+  Cholesterol             10        9.0       11.0       10.0
+   Fasting BS             13       13.0       12.0       13.0
+  Resting ECG             12       12.0       13.0       11.0
+       Max HR              6        6.0        7.0        8.0
+   Ex. Angina              5        7.0        5.0        4.0
+ST Depression              4        4.0        4.0        7.0
+     ST Slope              8        5.0        9.0        5.0
+Major Vessels              3        3.0        1.0        3.0
+  Thalassemia              2        1.0        2.0        1.0

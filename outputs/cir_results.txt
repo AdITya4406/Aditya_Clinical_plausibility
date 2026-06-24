@@ -1,0 +1,19 @@
+=== Patient-Level Plausibility & CIR (Contributions 2 & 3) ===
+
+Patients evaluated (test set) : 60
+Top-K evaluated               : K = 3
+Clinically implausible set    : {'chol', 'restecg', 'fbs'}
+Implausible patients          : 1
+Clinical Implausibility Rate  : CIR = 0.0167  (1.7%)
+
+CIR by true disease label:
+true_label
+0    0.03125
+1    0.00000
+
+Most frequent implausible features:
+[('chol', 1)]
+
+All implausible patients:
+ patient_idx  age  sex top_k_features implausible_features
+          21 58.0  0.0  thal|chol|age                 chol

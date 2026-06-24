@@ -1,0 +1,18 @@
+=== Global Clinical Concordance (Contribution 1) ===
+
+Spearman rho = 0.9396   p = 0.0000
+
+                 label  shap_rank  clinical_rank  mean_abs_shap
+           Thalassemia          1              2       0.108837
+       Chest Pain Type          2              1       0.100418
+Major Vessels (Fluoro)          3              3       0.083385
+         ST Depression          4              4       0.051872
+              ST Slope          5              8       0.043714
+        Max Heart Rate          6              6       0.039979
+       Exercise Angina          7              5       0.036597
+                   Age          8              7       0.031106
+     Serum Cholesterol          9             10       0.030031
+                   Sex         10             11       0.024806
+            Resting BP         11              9       0.018461
+           Resting ECG         12             12       0.016586
+   Fasting Blood Sugar         13             13       0.002757

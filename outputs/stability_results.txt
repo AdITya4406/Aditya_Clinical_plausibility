@@ -1,0 +1,27 @@
+=== Explanation Stability (Contribution 5) ===
+
+Seeds tested         : [0, 7, 13, 21, 42, 55, 77, 99, 123, 200]
+Mean pairwise Spearman ρ across seeds: 0.9179
+  (1.0 = perfectly stable, lower = more variance)
+
+Per-feature rank stability (rank 1 = most important):
+        label  rank_mean  rank_std
+Major Vessels        1.7  0.900000
+  Thalassemia        2.1  1.044031
+   Chest Pain        2.4  0.489898
+ST Depression        4.4  0.663325
+       Max HR        5.4  1.280625
+   Ex. Angina        6.4  1.685230
+     ST Slope        6.6  1.685230
+          Age        7.8  0.748331
+          Sex        8.7  1.100000
+  Cholesterol        9.8  1.077033
+   Resting BP       11.0  0.632456
+  Resting ECG       11.7  0.458258
+   Fasting BS       13.0  0.000000
+
+Features with highest rank variance (least stable):
+     label  rank_mean  rank_std
+Ex. Angina        6.4  1.685230
+  ST Slope        6.6  1.685230
+    Max HR        5.4  1.280625
