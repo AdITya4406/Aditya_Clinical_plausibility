@@ -2,7 +2,7 @@ patient_idx,age,sex,true_label,predicted_label,top_1_feature,top_k_features,impl
 290,41.0,1.0,0,0,cp,cp|thal|ca,none,0
 239,49.0,0.0,0,0,thal,thal|ca|cp,none,0
 89,66.0,1.0,0,0,ca,ca|thal|oldpeak,none,0
-101,57.0,0.0,0,0,cp,cp|ca|thal,none,0
+101,57.0,0.0,0,1,cp,cp|ca|thal,none,0
 67,54.0,1.0,0,0,thal,thal|cp|ca,none,0
 252,42.0,0.0,0,0,thal,thal|cp|ca,none,0
 23,58.0,1.0,1,1,oldpeak,oldpeak|ca|thal,none,0
@@ -34,7 +34,7 @@ patient_idx,age,sex,true_label,predicted_label,top_1_feature,top_k_features,impl
 229,49.0,1.0,1,0,cp,cp|ca|thal,none,0
 277,47.0,1.0,0,0,thal,thal|cp|thalach,none,0
 100,34.0,1.0,0,0,thal,thal|ca|cp,none,0
-170,59.0,0.0,1,0,thal,thal|exang|cp,none,0
+170,59.0,0.0,1,1,thal,thal|exang|cp,none,0
 161,54.0,0.0,0,0,thal,thal|cp|ca,none,0
 185,66.0,1.0,1,1,cp,cp|ca|oldpeak,none,0
 188,50.0,1.0,0,0,cp,cp|thal|ca,none,0
@@ -53,7 +53,7 @@ patient_idx,age,sex,true_label,predicted_label,top_1_feature,top_k_features,impl
 154,70.0,1.0,1,1,ca,ca|thal|cp,none,0
 195,50.0,0.0,0,0,thal,thal|cp|ca,none,0
 34,44.0,1.0,0,0,thal,thal|cp|thalach,none,0
-211,52.0,1.0,1,0,ca,ca|cp|thal,none,0
+211,52.0,1.0,1,1,ca,ca|cp|thal,none,0
 266,61.0,1.0,1,1,cp,cp|thal|ca,none,0
 166,35.0,1.0,1,1,thal,thal|cp|ca,none,0
 97,52.0,1.0,0,0,cp,cp|thal|ca,none,0
