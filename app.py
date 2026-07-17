@@ -210,8 +210,38 @@ def inject_css():
     a{color:#7CC4FF !important;}
     hr{border-color:var(--border);}
     img{border-radius:16px;}
+
+    /* sidebar toggle button */
+    div[data-testid="stButton"] button#sidebar-toggle-btn{
+      padding:.55rem 1.1rem; font-size:.85rem;
+    }
+
+    /* Disable Streamlit's own native sidebar collapse/expand arrow.
+       That control is independent of our session_state toggle below and,
+       once clicked, can leave the sidebar in a state our own button can't
+       recover from. Our custom button is the only toggle from here on. */
+    [data-testid="collapsedControl"],
+    [data-testid="stSidebarCollapseButton"],
+    button[kind="header"]{
+      display:none !important;
+    }
     </style>
     """, unsafe_allow_html=True)
+
+
+def inject_sidebar_visibility(sidebar_open: bool):
+    """Show or hide the native Streamlit sidebar based on session state.
+    Widgets inside st.sidebar keep running (so navigation state persists);
+    only the visual presentation is toggled here. Always emits an explicit
+    rule (for both open and closed) so each rerun reliably overwrites
+    whatever the previous state left behind. Uses 'flex' (Streamlit's own
+    default display for the sidebar) rather than 'block' so its internal
+    layout isn't disturbed."""
+    display_value = "flex" if sidebar_open else "none"
+    st.markdown(
+        f"<style>section[data-testid='stSidebar']{{display:{display_value} !important;}}</style>",
+        unsafe_allow_html=True,
+    )
 
 
 ECG_SVG = """
@@ -672,6 +702,20 @@ PAGES = {
 
 def main():
     inject_css()
+
+    # -------------------------------------------------------------
+    # Sidebar show/hide toggle — one button, opens and closes it.
+    # -------------------------------------------------------------
+    if "sidebar_open" not in st.session_state:
+        st.session_state.sidebar_open = True
+
+    inject_sidebar_visibility(st.session_state.sidebar_open)
+
+    toggle_label = "⟨⟨ Hide Menu" if st.session_state.sidebar_open else "☰ Show Menu"
+    if st.button(toggle_label, key="sidebar_toggle_btn"):
+        st.session_state.sidebar_open = not st.session_state.sidebar_open
+        st.rerun()
+
     with st.sidebar:
         st.markdown("<h1 style='font-size:1.6rem;background:linear-gradient(120deg,#fff,#7C5CFC);"
                     "-webkit-background-clip:text;-webkit-text-fill-color:transparent;'>🫀 CliniTrust</h1>",
@@ -684,7 +728,7 @@ def main():
         st.markdown("<p style='font-size:.75rem;color:#5B6B85;'>Aditya Mohan · KIET<br>"
                     "Research Demonstration Platform</p>", unsafe_allow_html=True)
 
-    PAGES[choice]()
+    PAGES[choice]()  
 
     st.write(""); st.markdown("---")
     st.markdown("<p style='text-align:center;color:#5B6B85;font-size:.82rem;'>"
